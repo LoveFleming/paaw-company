@@ -1,0 +1,59 @@
+# deploy30 — CU 全拆自動觸發 + Chat HTML 預覽 + 輸入框自動長高（來源 tPAAW dev 0e56d7130，2026-12-02）
+
+## 主題一：CU 一律不自動觸發 — 只有「每日定時全量」和「手動按鈕」會跑
+
+Fleming 2026-12-02 回饋：公司 deploy29 後 refresh 進 coding app 還是會跑 CU — **不要**。
+
+- cu-status（server）：移除 `?auto=1` 機械層自動重掃 + 智慧層自動增量重跑，**整段拆除** — cu-status 純查狀態（已實測：帶 auto=1 也只有狀態 JSON，無觸發）
+- EMDashboard / RuOnboardingModal：開專案、import 不再帶 auto=1
+- 每日定時全量（cu-background-watcher）**不變**，照舊排程跑（cu-schedule API 已驗證）
+
+## 主題二：Chat UI HTML 活預覽 — agent 規劃階段直接出畫面
+
+- agent 回覆中的 ` ```html ` 圍欄 → chat UI **直接顯示沙箱 iframe 畫面**（跟 mermaid 圖同款，右上有 圖/碼 切換）
+- 安全 + 防呆（程式保證，不靠 agent 自律）：
+  - `sandbox="allow-scripts"` 無 same-origin，碰不到外層 DOM/storage
+  - 內容不是 HTML（空 / JSON / tool 結果被包錯）→ 自動退回一般 code block，不會出空白框（已單元測試 8 案例全過）
+- agent system prompt 收緊：html 圍欄只放完整 HTML 畫面；tool 結果一律 json 圍欄或純文字
+
+## 主題三：Chat 輸入框自動長高（ChatGPT 式）
+
+- `useAutoGrowTextarea` 共用 hook：1 行起跳、~10 行封頂後內部捲動
+- 覆蓋：ChatInputBar（主聊天 + 所有 side chat）、CodingIDE crew chat、AgentConsole
+
+## 測試紀錄（Mac mini，port 4399 冒煙）
+
+- server boot ✓、dist index ✓、cu-schedule GET ✓（排程回傳正常）
+- cu-status × 2（帶/不帶 auto=1）→ 純狀態、mechanicalAutoRescan 欄位已移除、無背景重掃 log ✓
+- bundle 內含 HtmlPreview / htmlpv-height / auto-grow 邏輯 ✓
+- isHtml 防呆 regex 8 案例全過 ✓
+- `npm run build` ✓
+
+## Delta vs deploy29（10 檔修改，0 新增，0 刪除）
+
+```
+M  packages/server/src/lib/cu-background-watcher.mjs
+M  packages/server/src/lib/paaw-agent-loop.mjs
+M  packages/server/src/routes/coding.mjs
+M  packages/ui/src/components/AgentConsole.tsx
+M  packages/ui/src/components/ChatInputBar.tsx
+M  packages/ui/src/components/EMDashboard.tsx
+M  packages/ui/src/components/MermaidBlock.tsx
+M  packages/ui/src/components/RuOnboardingModal.tsx
+M  packages/ui/src/components/ui/shared.tsx
+M  packages/ui/src/pages/CodingIDE.tsx
+```
+
+## 依賴變更
+
+**無** — 不需要 npm install。
+
+## 更新步驟（已裝 deploy29 者）
+
+1. 蓋上 10 個檔案
+2. `npm run build`
+3. 重啟 server
+
+---
+
+packages/ 全量 391 檔（不含 `packages/server/.paaw/`、`temp/`、`data/` 個人 runtime 檔）。

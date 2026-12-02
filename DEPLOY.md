@@ -1,5 +1,15 @@
 # deploy30 — CU 全拆自動觸發 + Chat HTML 預覽 + 輸入框自動長高（來源 tPAAW dev 0e56d7130，2026-12-02）
 
+> **v3 更新（2026-12-03，來源 tPAAW dev 6da6b7b8c）：API Tester Bulk Edit Headers**
+>
+> - delta vs v2（0e56d7130）= **5 檔修改，0 新增，0 刪除**：
+>   - `packages/ui/src/components/ApiRequestTabSheet.tsx`
+>   - `packages/ui/src/i18n/locales/{zh,en,ja,zh-mix}.json`
+> - 功能：API Tester Headers 區新增 ✎ Bulk Edit / ✎ Key-Value Edit 切換（Postman 式）；每行 `key:value`，行首 `//` = 停用；切回 Key-Value Edit 即套用
+> - 依賴不變，**不需要 npm install**
+> - 已裝 v2 者只需蓋上 5 檔 + `npm run build` + 重啟
+> - ⚠️ v2 或更舊者請看下方「Delta vs deploy29」一次蓋齊 15 檔（10+5）
+
 ## 主題一：CU 一律不自動觸發 — 只有「每日定時全量」和「手動按鈕」會跑
 
 Fleming 2026-12-02 回饋：公司 deploy29 後 refresh 進 coding app 還是會跑 CU — **不要**。

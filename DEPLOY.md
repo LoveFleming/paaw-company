@@ -1,5 +1,15 @@
 # deploy30 — CU 全拆自動觸發 + Chat HTML 預覽 + 輸入框自動長高（來源 tPAAW dev 0e56d7130，2026-12-02）
 
+\> **v6 更新（2026-12-03，來源 tPAAW dev ac880916d）：bulk edit 純函式化 + 測試補齊**
+
+> - delta vs v5（e12d9b739）= **1 檔修改 + 1 檔新增**：
+>   - `A packages/ui/src/utils/headerBulk.ts`
+>   - `M packages/ui/src/components/ApiRequestTabSheet.tsx`
+> - 內容：Bulk Edit 轉換抽成純函式（行為不變）、placeholder 改 `Bearer <token>`；附 26 個單元測試（測試檔不進更新包）
+> - 依賴不變，**不需要 npm install**；已裝 v5 者蓋 2 檔 + `npm run build` + 重啟
+>
+> ---
+>
 > **v5 更新（2026-12-03，來源 tPAAW dev e12d9b739）：chat 附件流程抽成共用 util（單一來源）**
 >
 > - delta vs v4（957f04319）= **5 檔修改 + 1 檔新增**：

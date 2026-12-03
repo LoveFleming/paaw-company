@@ -1,6 +1,6 @@
 # deploy30 — CU 全拆自動觸發 + Chat HTML 預覽 + 輸入框自動長高（來源 tPAAW dev 0e56d7130，2026-12-02）
 
-\> **v6 更新（2026-12-03，來源 tPAAW dev ac880916d）：bulk edit 純函式化 + 測試補齊**
+> **v6 更新（2026-12-03，來源 tPAAW dev ac880916d）：bulk edit 純函式化 + 測試補齊**
 
 > - delta vs v5（e12d9b739）= **1 檔修改 + 1 檔新增**：
 >   - `A packages/ui/src/utils/headerBulk.ts`

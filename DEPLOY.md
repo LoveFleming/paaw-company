@@ -1,5 +1,19 @@
 # deploy30 — CU 全拆自動觸發 + Chat HTML 預覽 + 輸入框自動長高（來源 tPAAW dev 0e56d7130，2026-12-02）
 
+> **v5 更新（2026-12-03，來源 tPAAW dev e12d9b739）：chat 附件流程抽成共用 util（單一來源）**
+>
+> - delta vs v4（957f04319）= **5 檔修改 + 1 檔新增**：
+>   - `A packages/ui/src/utils/chatAttachments.ts`（新檔）
+>   - `M packages/ui/src/components/EMDashboard.tsx`
+>   - `M packages/ui/src/components/AgentSideChat.tsx`
+>   - `M packages/ui/src/components/AgentConsole.tsx`
+>   - `M packages/ui/src/pages/CodingIDE.tsx`
+>   - `M packages/ui/src/pages/ChatView.tsx`
+> - 內容：🖼️ 貼圖 / 📄 文字檔上傳與組訊息邏輯五處重複 → 抽成 `utils/chatAttachments.ts`（uploadPendingImages / buildUploadedFileBlocks / composeMessageText）；ChatView 泡泡補檔案 chip
+> - 依賴不變，**不需要 npm install**；已裝 v4 者蓋 6 檔 + `npm run build` + 重啟
+>
+> ---
+>
 > **v4 更新（2026-12-03，來源 tPAAW dev 957f04319）：EM 大總管 chat 輸入列改用共用 ChatInputBar**
 >
 > - delta vs v3（6da6b7b8c）= **1 檔修改**：`packages/ui/src/components/EMDashboard.tsx`

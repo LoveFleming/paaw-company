@@ -1,5 +1,14 @@
 # deploy30 — CU 全拆自動觸發 + Chat HTML 預覽 + 輸入框自動長高（來源 tPAAW dev 0e56d7130，2026-12-02）
 
+> **v4 更新（2026-12-03，來源 tPAAW dev 957f04319）：EM 大總管 chat 輸入列改用共用 ChatInputBar**
+>
+> - delta vs v3（6da6b7b8c）= **1 檔修改**：`packages/ui/src/components/EMDashboard.tsx`
+> - 內容：EM chat 補上 🖼️ 貼圖 / 📄 上傳檔案 / 拖放貼上 / 輸入框自動長高（~10 行），跟 ChatView / AgentSideChat 同一份 ChatInputBar；貼圖走 `/api/uploads` → a2a image parts（vision 路由）
+> - 依賴不變，**不需要 npm install**
+> - 已裝 v3 者只需蓋上 1 檔 + `npm run build` + 重啟
+>
+> ---
+>
 > **v3 更新（2026-12-03，來源 tPAAW dev 6da6b7b8c）：API Tester Bulk Edit Headers**
 >
 > - delta vs v2（0e56d7130）= **5 檔修改，0 新增，0 刪除**：

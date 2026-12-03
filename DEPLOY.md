@@ -1,5 +1,18 @@
 # deploy30 — CU 全拆自動觸發 + Chat HTML 預覽 + 輸入框自動長高（來源 tPAAW dev 0e56d7130，2026-12-02）
 
+> **v7 更新（2026-12-03，來源 tPAAW dev ab561bb35）：幽靈 agent 修正（coding.spec / 亞歷山大·維爾納）**
+
+> - delta vs v6 = **1 檔修改**：`M packages/server/src/lib/project-crew.mjs`
+> - 原因：`coding.spec`（亞歷山大·維爾納）2026-11-15 上架、11-16 revert，但專案 crew 是 add-only sync，
+>   公司專案的 `{project}/.paaw/agents/coding.spec.json` + `_config.json` 的 `globalCrewIds` 永遠留著
+> - 修正：開專案時 `syncRetiredGlobalCrews()` 會把「已下架且未客製化」的 agent 副本刪掉並清 config；
+>   客製化過的保留
+> - ⚠️ 手動立即清（不想等下次開專案）：每個 RU 的 `.paaw/agents/` 刪 `coding.spec.json`，
+>   並從 `_config.json` 的 `globalCrewIds` 移除 `"coding.spec"`（models/skillBindings 若有也一併刪）→ 重啟
+> - 依賴不變，**不需要 npm install**
+>
+> ---
+>
 > **v6 更新（2026-12-03，來源 tPAAW dev ac880916d）：bulk edit 純函式化 + 測試補齊**
 
 > - delta vs v5（e12d9b739）= **1 檔修改 + 1 檔新增**：

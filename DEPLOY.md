@@ -1,0 +1,34 @@
+# deploy38 — 2026-12-28（v2）
+
+- **來源：** tPAAW dev `1f9c053c1`（orphan branch，packages/ 全量 439 檔）
+- **內容：** deploy35 之後的累積更新 + 今日三修 + My Studio 畫圖品質/創作廣度
+- **delta vs deploy37：** 21 改 + 41 新（studio 元件/資產、workspace-mounts、studio-art-vision、v5 測試），無刪除
+- **依賴：無變更（不用 npm install）**；有 UI 變更 → **要 `npm run build`**
+
+## 主題
+
+### 1. 今日三修（Fleming 回報）
+- **File Mounts 讀得到**：側邊欄加的目錄（全域 `data/workspaces.json`）與本 RU 的 `data/workspaces.json` **合併讀取**（新 lib `workspace-mounts.mjs`）— RU agent 的 file_read/glob/grep、reference_read、bash 唯讀掛載、系統提示都吃合併後的清單
+- **Provider 新增 model 立即可選**：`/api/models`、`GET /api/paaw/providers` 加 `Cache-Control: no-store`；ModelSelector 存檔後訂閱通知重載 + 打開下拉強制重抓 + 「載入中」自我修復
+- **`studioArtModel` 選配化**：沒設／設壞（provider 不存在、沒 key）→ 自動退回系統預設模型；指定模型失敗也會段級退回。**公司端什麼都不設也能跑**
+
+### 2. My Studio「我的一角」v2.1–v5.1
+- 場景角 AI 即興創作（真 LLM 四段：導演→插畫→動畫→審查）、互動選擇、收藏/重播、裝飾目錄（張忠謀自傳、OpenClaw 紅龍蝦）
+- v5 程序化繪圖（fin/petals/chain、真視覺審查、model 旋鈕 `providers.json.studioArtModel`）
+- v5.1 畫圖品質：鰭不再浮空（基部扇形＋塌陷修復＋spine 依附＋後掠＋鰭膜）
+- **創作廣度（今日最新）**：作品不限畫圖 — Director 可選 `kind:"text"`（短語/小笑話/兩行小詩/溫柔冷知識，插畫只畫極簡小符號）；寫意/極簡風格為合法風格（審查端同步放寬：簡化細部不扣分，剪影認得出、部位不分離即可）
+
+### 3. 其他
+- 審批紀錄可清除（`exec-approvals.mjs` clear-history + UI 按鈕）
+- coding app 種種修復（詳 GitHub dev log 12-11 ~ 12-28）
+
+## 公司更新步驟
+
+1. 抓本 branch 檔案，依相對路徑覆蓋 tPAAW（或 `git clone -b deploy38`）
+2. `npm run build`（有 UI 變更）
+3. 重啟 server
+4. 驗證：`GET /api/models`（200）、`GET /api/coding/studio/art`（回 `engine:"v5"`）、coding app 側邊欄 File Mounts 加一個目錄 → RU agent `reference_read` list 看得到
+
+## 已知限制（誠實）
+- 畫圖品質仍低於手調 SVG 附件的水準（寫意可辨識，但多片尾鰭會交叉、無水墨紙感）——持續改進中
+- studioArtModel 未設時用系統預設模型畫圖，品質中等；要好看的圖建議設 `studioArtModel: "openrouter/z-ai/glm-5.3-flash"`（providers.json，需 OR key）

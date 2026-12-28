@@ -1,8 +1,9 @@
-# deploy38 — 2026-12-28（v4）
+# deploy38 — 2026-12-28（v5）
 
 - **來源：** tPAAW dev `HEAD`（orphan branch，packages/ 全量）
 - **內容：** deploy35 之後的累積更新 + 今日三修 + My Studio 畫圖品質/創作廣度
 - 19:39 修正：chat 程式碼／檔案樹區塊在 studio 黑底黑字 → 深玻璃底＋淺字
+- 19:46 v5.2：作品位置與大小全由 LLM 決定（place x/y/w；Director 構圖、漏給用 eventId 雜湊挑角落）
 - **delta vs deploy37：** 21 改 + 41 新（studio 元件/資產、workspace-mounts、studio-art-vision、v5 測試），無刪除
 - **依賴：無變更（不用 npm install）**；有 UI 變更 → **要 `npm run build`**
 

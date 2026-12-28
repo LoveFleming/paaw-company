@@ -1,4 +1,4 @@
-# deploy38 — 2026-12-28（v8）
+# deploy38 — 2026-12-28（v9）
 
 - **來源：** tPAAW dev `HEAD`（orphan branch，packages/ 全量）
 - **內容：** deploy35 之後的累積更新 + 今日三修 + My Studio 畫圖品質/創作廣度
@@ -8,6 +8,7 @@
 - ⚠️ **公司端建議手動改一行**（providers.json 是使用者資料、不隨包走）：`data/config/providers.json` 的 `"studioArtModel": "openrouter/z-ai/glm-5.3-flash"` → 改成 `"openrouter/xiaomi/mimo-v2.6-flash"`（glm-5.3-flash Ionstream 目前 content:null 全壞；不改會退預設模型、品質降）
 - 20:10 修「沒有內容輸出」：force 測試不吃每日額度（dayCount 已重置）；glm-5.3-flash（Ionstream）content:null → studioArtModel 改 xiaomi/mimo-v2.6-flash（22s/零重畫/conf74）
 - 21:44 印度湖畔/植物牆場景人改名：Priya → 米拉 / 葉青（場景人與 AI crew 無關）
+- 21:5x 作品自動收藏＋重播＋清空全部（收藏卡縮圖）
 - **delta vs deploy37：** 21 改 + 41 新（studio 元件/資產、workspace-mounts、studio-art-vision、v5 測試），無刪除
 - **依賴：無變更（不用 npm install）**；有 UI 變更 → **要 `npm run build`**
 

@@ -1,6 +1,6 @@
-# deploy38 — 2026-12-28（v2）
+# deploy38 — 2026-12-28（v3）
 
-- **來源：** tPAAW dev `1f9c053c1`（orphan branch，packages/ 全量 439 檔）
+- **來源：** tPAAW dev `HEAD`（orphan branch，packages/ 全量）
 - **內容：** deploy35 之後的累積更新 + 今日三修 + My Studio 畫圖品質/創作廣度
 - **delta vs deploy37：** 21 改 + 41 新（studio 元件/資產、workspace-mounts、studio-art-vision、v5 測試），無刪除
 - **依賴：無變更（不用 npm install）**；有 UI 變更 → **要 `npm run build`**
@@ -11,6 +11,9 @@
 - **File Mounts 讀得到**：側邊欄加的目錄（全域 `data/workspaces.json`）與本 RU 的 `data/workspaces.json` **合併讀取**（新 lib `workspace-mounts.mjs`）— RU agent 的 file_read/glob/grep、reference_read、bash 唯讀掛載、系統提示都吃合併後的清單
 - **Provider 新增 model 立即可選**：`/api/models`、`GET /api/paaw/providers` 加 `Cache-Control: no-store`；ModelSelector 存檔後訂閱通知重載 + 打開下拉強制重抓 + 「載入中」自我修復
 - **`studioArtModel` 選配化**：沒設／設壞（provider 不存在、沒 key）→ 自動退回系統預設模型；指定模型失敗也會段級退回。**公司端什麼都不設也能跑**
+
+### 1.5 作品全畫面顯示（19:35 Fleming 回報）
+- 即興作品從「右上小塊」改成**整個畫面都是畫布**（置中放大 min(72%,620px)，在工作區玻璃後透出）；手機跟著上半場景走，不跨到工作面板
 
 ### 2. My Studio「我的一角」v2.1–v5.1
 - 場景角 AI 即興創作（真 LLM 四段：導演→插畫→動畫→審查）、互動選擇、收藏/重播、裝飾目錄（張忠謀自傳、OpenClaw 紅龍蝦）
